@@ -1,0 +1,49 @@
+{
+	"name": "DS_Shipment_clean",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_AzureBlob_DeliveryAnalytics",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "shipments_clean.csv",
+				"container": "cleaned"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "shipment_id",
+				"type": "String"
+			},
+			{
+				"name": "origin_hub_id",
+				"type": "String"
+			},
+			{
+				"name": "destination_hub_id",
+				"type": "String"
+			},
+			{
+				"name": "driver_id",
+				"type": "String"
+			},
+			{
+				"name": "ship_date",
+				"type": "String"
+			},
+			{
+				"name": "promised_delivery_date",
+				"type": "String"
+			}
+		]
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

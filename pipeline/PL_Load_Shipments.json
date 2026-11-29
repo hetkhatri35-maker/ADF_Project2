@@ -1,0 +1,137 @@
+{
+	"name": "PL_Load_Shipments",
+	"properties": {
+		"activities": [
+			{
+				"name": "Copy_Shipments_To_SQL",
+				"description": "Copy cleaned shipments data from Azure Blob Storage to Azure SQL staging table",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "DelimitedTextSource",
+						"storeSettings": {
+							"type": "AzureBlobStorageReadSettings",
+							"recursive": true,
+							"enablePartitionDiscovery": false
+						},
+						"formatSettings": {
+							"type": "DelimitedTextReadSettings"
+						}
+					},
+					"sink": {
+						"type": "AzureSqlSink",
+						"writeBehavior": "insert",
+						"sqlWriterUseTableLock": false
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "shipment_id",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "shipment_id",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "origin_hub_id",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "origin_hub_id",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "destination_hub_id",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "destination_hub_id",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "driver_id",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "driver_id",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "ship_date",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "ship_date",
+									"type": "Date",
+									"physicalType": "date"
+								}
+							},
+							{
+								"source": {
+									"name": "promised_delivery_date",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "promised_delivery_date",
+									"type": "Date",
+									"physicalType": "date"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "DS_Shipment_clean",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "DS_SQL_stg_Shipments",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"annotations": [],
+		"lastPublishTime": "2026-11-28T06:44:43Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

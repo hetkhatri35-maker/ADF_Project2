@@ -1,0 +1,30 @@
+{
+	"name": "DS_SQL_stg_Drivers",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_AzureSQL_DeliveryAnalytics",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "driver_id",
+				"type": "varchar"
+			},
+			{
+				"name": "driver_name",
+				"type": "varchar"
+			},
+			{
+				"name": "vehicle_type",
+				"type": "varchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "stg_Drivers"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

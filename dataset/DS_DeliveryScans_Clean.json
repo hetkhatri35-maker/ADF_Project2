@@ -1,0 +1,45 @@
+{
+	"name": "DS_DeliveryScans_Clean",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_AzureBlob_DeliveryAnalytics",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "delivery_scans_clean.csv",
+				"container": "cleaned"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "scan_id",
+				"type": "String"
+			},
+			{
+				"name": "shipment_id",
+				"type": "String"
+			},
+			{
+				"name": "scan_timestamp",
+				"type": "String"
+			},
+			{
+				"name": "scan_status",
+				"type": "String"
+			},
+			{
+				"name": "hub_id",
+				"type": "String"
+			}
+		]
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

@@ -1,0 +1,42 @@
+{
+	"name": "DS_SQL_stg_Shipments",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_AzureSQL_DeliveryAnalytics",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "shipment_id",
+				"type": "varchar"
+			},
+			{
+				"name": "origin_hub_id",
+				"type": "varchar"
+			},
+			{
+				"name": "destination_hub_id",
+				"type": "varchar"
+			},
+			{
+				"name": "driver_id",
+				"type": "varchar"
+			},
+			{
+				"name": "ship_date",
+				"type": "date"
+			},
+			{
+				"name": "promised_delivery_date",
+				"type": "date"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "stg_Shipments"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

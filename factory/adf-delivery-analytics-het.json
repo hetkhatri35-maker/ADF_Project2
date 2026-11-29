@@ -1,0 +1,16 @@
+{
+	"name": "adf-delivery-analytics-het",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "21bde48a-99e7-408d-8692-e4dc32d3dc30",
+		"tenantId": "04d14aa7-3c91-49cf-b73c-ad698cd7d23f"
+	}
+}

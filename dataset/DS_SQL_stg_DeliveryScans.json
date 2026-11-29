@@ -1,0 +1,38 @@
+{
+	"name": "DS_SQL_stg_DeliveryScans",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_AzureSQL_DeliveryAnalytics",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "scan_id",
+				"type": "varchar"
+			},
+			{
+				"name": "shipment_id",
+				"type": "varchar"
+			},
+			{
+				"name": "scan_timestamp",
+				"type": "date"
+			},
+			{
+				"name": "scan_status",
+				"type": "varchar"
+			},
+			{
+				"name": "hub_id",
+				"type": "varchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "stg_DeliveryScans"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

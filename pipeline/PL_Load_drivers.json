@@ -1,0 +1,101 @@
+{
+	"name": "PL_Load_drivers",
+	"properties": {
+		"activities": [
+			{
+				"name": "Copy_DeliveryScans_To_SQL",
+				"description": "Copy cleaned driver data from Azure Blob Storage to Azure SQL staging table",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "DelimitedTextSource",
+						"storeSettings": {
+							"type": "AzureBlobStorageReadSettings",
+							"recursive": true,
+							"enablePartitionDiscovery": false
+						},
+						"formatSettings": {
+							"type": "DelimitedTextReadSettings"
+						}
+					},
+					"sink": {
+						"type": "AzureSqlSink",
+						"writeBehavior": "insert",
+						"sqlWriterUseTableLock": false
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "driver_id",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "driver_id",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "driver_name",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "driver_name",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "vehicle_type",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "vehicle_type",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "DS_Drivers_Clean",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "DS_SQL_stg_Drivers",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"annotations": [],
+		"lastPublishTime": "2026-11-28T07:00:13Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

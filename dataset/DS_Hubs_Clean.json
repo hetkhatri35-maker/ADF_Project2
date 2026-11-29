@@ -1,0 +1,37 @@
+{
+	"name": "DS_Hubs_Clean",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_AzureBlob_DeliveryAnalytics",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "hubs_clean.csv",
+				"container": "cleaned"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "hub_id",
+				"type": "String"
+			},
+			{
+				"name": "hub_name",
+				"type": "String"
+			},
+			{
+				"name": "city",
+				"type": "String"
+			}
+		]
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

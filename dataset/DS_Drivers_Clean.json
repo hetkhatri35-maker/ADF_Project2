@@ -1,0 +1,37 @@
+{
+	"name": "DS_Drivers_Clean",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_AzureBlob_DeliveryAnalytics",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "drivers_clean.csv",
+				"container": "cleaned"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "driver_id",
+				"type": "String"
+			},
+			{
+				"name": "driver_name",
+				"type": "String"
+			},
+			{
+				"name": "vehicle_type",
+				"type": "String"
+			}
+		]
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}
